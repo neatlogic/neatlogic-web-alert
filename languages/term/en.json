@@ -1,5 +1,20 @@
 {
   "alert": {
+    "selfcheck": {
+      "auditid": "Audit ID",
+      "topiclabel": "MQ topic",
+      "subscriptionlabel": "Alert subscription",
+      "contentlabel": "Message content",
+      "testid": "Self-check ID",
+      "handlerlabel": "Event plugins",
+      "topic": "Select an existing MQ topic",
+      "subscription": "Optional alert subscription for matching",
+      "content": "All subscribers to this topic may receive the message. Use the actual payload format and keep ${testId}.",
+      "marker": "Include ${testId} in the message.",
+      "alertid": "Alert ID or variable placeholder",
+      "handlers": "Select expected plugin instances. All must succeed. Verification covers plugin execution only, not delivery.",
+      "pending": "Waiting for audit record"
+    },
     "updateselectedalertmark": "Modify selected alert tags",
     "updatematchedalertmark": "Modify matching alert tags",
     "batchupdatealertmark": "Batch modify alert tags",

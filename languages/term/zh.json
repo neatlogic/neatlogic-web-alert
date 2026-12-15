@@ -1,5 +1,20 @@
 {
   "alert": {
+    "selfcheck": {
+      "auditid": "审计 ID",
+      "topiclabel": "MQ 主题",
+      "subscriptionlabel": "告警订阅",
+      "contentlabel": "消息内容",
+      "testid": "自检标识",
+      "handlerlabel": "事件插件",
+      "topic": "选择已有 MQ 主题",
+      "subscription": "可选，指定用于关联告警的订阅",
+      "content": "消息将发往所选真实主题，所有订阅均可能消费。请按实际消息格式填写并保留 ${testId}。",
+      "marker": "消息中必须包含 ${testId}。",
+      "alertid": "告警 ID 或变量占位符",
+      "handlers": "选择预期执行的插件实例，全部执行成功才通过。仅验证插件审计状态，不检查实际送达。",
+      "pending": "等待执行记录"
+    },
     "updateselectedalertmark": "修改选中告警标签",
     "updatematchedalertmark": "修改匹配告警标签",
     "batchupdatealertmark": "批量修改告警标签",
