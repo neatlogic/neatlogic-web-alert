@@ -6,6 +6,13 @@
           <div class="action-item tsfont-plus" @click="editSource()">{{ $t('page.source') }}</div>
         </div>
       </template>
+      <template v-slot:topRight>
+        <InputSearcher
+          v-model="searchParam.keyword"
+          :placeholder="$t('form.placeholder.pleaseinput', { target: $t('page.uniquekey') + '/' + $t('page.name') })"
+          @change="searchAlertSource(1)"
+        ></InputSearcher>
+      </template>
       <template v-slot:content>
         <TsTable v-bind="alertSourceData" :theadList="theadList" @changeCurrent="searchAlertSource">
           <template slot="action" slot-scope="{ row }">
@@ -26,13 +33,14 @@
 export default {
   name: '',
   components: {
+    InputSearcher: () => import('@/resources/components/InputSearcher/InputSearcher.vue'),
     TsTable: () => import('@/resources/components/TsTable/TsTable.vue'),
     AlertSourceEdit: () => import('@/community-module/alert/pages/alertsource/alertsource-edit.vue')
   },
   props: {},
   data() {
     return {
-      searchParam: { currentPage: 1 },
+      searchParam: { currentPage: 1, keyword: '' },
       alertSourceData: {},
       currentName: null,
       theadList: [

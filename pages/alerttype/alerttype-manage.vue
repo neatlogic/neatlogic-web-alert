@@ -14,6 +14,14 @@
               <Radio label="table"><i class="tsfont-list"></i></Radio>
             </RadioGroup>
           </div>
+          <div class="action-item">
+            <CombineSearcher
+              v-model="searchVal"
+              v-bind="searchConfig"
+              :width="360"
+              @change="searchAlertType(1)"
+            ></CombineSearcher>
+          </div>
         </div>
       </template>
       <template v-slot:content>
@@ -111,6 +119,7 @@
 export default {
   name: '',
   components: {
+    CombineSearcher: () => import('@/resources/components/CombineSearcher/CombineSearcher.vue'),
     TsCard: () => import('@/resources/components/TsCard/TsCard.vue'),
     TsTable: () => import('@/resources/components/TsTable/TsTable.vue'),
     AlertTypeEidt: () => import('@/community-module/alert/pages/alerttype/alerttype-edit-dialog.vue'),
@@ -121,6 +130,25 @@ export default {
     return {
       showMode: 'card',
       searchParam: {},
+      searchVal: {},
+      searchConfig: {
+        search: false,
+        searchMode: 'clickBtnSearch',
+        labelPosition: 'left',
+        searchList: [
+          { type: 'text', name: 'name', label: this.$t('page.uniquekey') },
+          { type: 'text', name: 'label', label: this.$t('page.name') },
+          {
+            type: 'radio',
+            name: 'isActive',
+            label: this.$t('page.isactive'),
+            dataList: [
+              { value: 1, text: this.$t('page.yes') },
+              { value: 0, text: this.$t('page.no') }
+            ]
+          }
+        ]
+      },
       alertTypeData: {},
       currentAlertTypeId: null,
       isShowAlerType: false,
@@ -207,11 +235,12 @@ export default {
         this.searchAlertType(1);
       }
     },
+    // 卡片和表格共用筛选结果，刷新时保留当前条件。
     searchAlertType(currentPage) {
       if (currentPage) {
         this.searchParam.currentPage = currentPage;
       }
-      this.$api.alert.alerttype.searchAlertType(this.searchParam).then(res => {
+      this.$api.alert.alerttype.searchAlertType({ ...this.searchVal, ...this.searchParam }).then(res => {
         this.alertTypeData = res.Return;
       });
     },

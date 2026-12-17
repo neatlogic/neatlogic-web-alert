@@ -4,8 +4,8 @@ const rule = {
   getAlertRuleById(id) {
     return axios.post('/api/rest/alert/rule/get', { id: id });
   },
-  listAlertRule() {
-    return axios.post('/api/rest/alert/rule/list', {});
+  listAlertRule(params = {}) {
+    return axios.post('/api/rest/alert/rule/list', params);
   },
   saveAlertRule(params) {
     return axios.post('/api/rest/alert/rule/save', params);

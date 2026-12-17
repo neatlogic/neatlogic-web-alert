@@ -4,6 +4,9 @@
       <template v-slot:topLeft>
         <div class="action-group"><div class="action-item tsfont-plus" @click="editRule()">{{ $t('term.alert.alertsign') }}</div></div>
       </template>
+      <template v-slot:topRight>
+        <CombineSearcher v-model="searchVal" v-bind="searchConfig" @change="listAlertRule"></CombineSearcher>
+      </template>
       <template v-slot:content>
         <TsTable :tbodyList="alertRuleList" :theadList="theadList" :canSelectRow="false">
           <template v-slot:attrName="{ row }">
@@ -48,6 +51,7 @@
 export default {
   name: '',
   components: {
+    CombineSearcher: () => import('@/resources/components/CombineSearcher/CombineSearcher.vue'),
     TsTable: () => import('@/resources/components/TsTable/TsTable.vue'),
     AlertRuleEdit: () => import('@/community-module/alert/pages/alertrule/alertrule-edit-dialog.vue')
   },
@@ -56,6 +60,25 @@ export default {
     return {
       isEdit: false,
       alertRuleList: [],
+      searchVal: {},
+      searchConfig: {
+        search: false,
+        searchMode: 'clickBtnSearch',
+        labelPosition: 'left',
+        searchList: [
+          { type: 'text', name: 'name', label: this.$t('page.uniquekey') },
+          { type: 'text', name: 'label', label: this.$t('page.name') },
+          {
+            type: 'radio',
+            name: 'isActive',
+            label: this.$t('page.isactive'),
+            dataList: [
+              { value: 1, text: this.$t('page.yes') },
+              { value: 0, text: this.$t('page.no') }
+            ]
+          }
+        ]
+      },
       currentId: null,
       attrList: [],
       theadList: [
@@ -107,8 +130,9 @@ export default {
         this.attrList = res.Return;
       });
     },
+    // 新增、编辑或删除后沿用当前筛选条件刷新列表。
     listAlertRule() {
-      this.$api.alert.rule.listAlertRule().then(res => {
+      this.$api.alert.rule.listAlertRule(this.searchVal).then(res => {
         this.alertRuleList = res.Return;
       });
     },
