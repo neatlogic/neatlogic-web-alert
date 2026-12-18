@@ -3,6 +3,7 @@
     <div :class="{ 'title-grid': row.childAlertCount }">
       <div
         v-if="row.childAlertCount"
+        data-page-ignore
         class="cursor text-href"
         :class="{ 'tsfont-drop-down': row['_hasChild'], 'tsfont-drop-right': !row['_hasChild'] }"
         @click="$emit('toggleChildren', row)"

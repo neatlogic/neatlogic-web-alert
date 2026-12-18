@@ -1,6 +1,14 @@
 <template>
   <div>
-    <TsContain>
+    <TsContain
+      :pageState="{
+        mode: 'readonly',
+        title: alertViewData ? alertViewData.label : $t('term.alert.allalert'),
+        loading: isLoading,
+        available: !isShowTopo,
+        viewMode: isShowTopo ? 'topology' : searchParam.searchMode
+      }"
+    >
       <template v-slot:navigation>
         <span v-if="alertViewData">
           <span>{{ alertViewData.label }}</span>
@@ -183,6 +191,14 @@
             :value="selectList"
             v-bind="alertData"
             resizeKey="alert-table"
+            :pageState="{
+              readable: true,
+              parentKey: 'fromAlertId',
+              childCountKey: 'childAlertCount',
+              expandedKey: '_hasChild',
+              loadingKey: '_loading',
+              columns: alertReadableColumns
+            }"
             :canResize="true"
             :canExpand="true"
             :canSelectRow="false"
@@ -200,6 +216,7 @@
                     <div
                       v-if="getAttrByName(extendattr) && row.attrObj && row.attrObj[extendattr.replace('attr_', '')] !== null && row.attrObj[extendattr.replace('attr_', '')] !== undefined && row.attrObj[extendattr.replace('attr_', '')] !== ''"
                       :key="aindex"
+                      :data-page-field="extendattr"
                     >
                       <Tag>
                         <span class="text-grey mr-xs">{{ getAttrByName(extendattr).label }}</span>
@@ -340,6 +357,12 @@ export default {
       COMMERCIAL_MODULES: COMMERCIAL_MODULES,
       TopoDetail: null,
       isLoading: false,
+      // 仅明确授权的展示列可用于分析。聚合列需逐项声明已确认的安全属性。
+      alertReadableColumns: Object.freeze({
+        const_title: true, const_level: true, const_status: true, const_type: true, const_source: true,
+        const_alertTime: true, const_updateTime: true, const_isClose: true, const_closeTime: true,
+        const_markList: true, const_attrObj: []
+      }),
       isShowTopo: false,
       isShowAlert: false,
       searchVal: {},
